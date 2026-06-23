@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wordsmith-api
+  namespace: wordsmith
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: wordsmith-api
+
+  template:
+    metadata:
+      labels:
+        app: wordsmith-api
+
+    spec:
+      containers:
+      - name: wordsmith-api
+        image: mwene/wordsmith-api:latest
+
+        ports:
+        - containerPort: 80
+
+        env:
+        - name: DB_HOST
+          value: mysql-service
+
+        - name: DB_PORT
+          value: "3306"
+
+        - name: DB_NAME
+          value: wordsmith-db
+
+        - name: DB_USER
+          value: wordsmith
+
+        - name: DB_PASSWORD
+          value: wordsmithpass
